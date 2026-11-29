@@ -5,6 +5,9 @@ Aplicativo Android nativo desenvolvido em Kotlin para a disciplina **DS151 - Des
 ## Integrantes do Grupo
 - **Kauan Calegari**  
   GRR20243595
+- **Renan Teles de Oliveira**  
+  GRR20246258
+  
 
 
 ## Funcionalidades
