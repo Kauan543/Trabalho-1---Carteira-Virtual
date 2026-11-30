@@ -7,7 +7,7 @@ Aplicativo Android nativo desenvolvido em Kotlin para a disciplina **DS151 - Des
   GRR20243595
 - **Renan Teles de Oliveira**  
   GRR20246258
-  - **Lucas Labendzs**  
+- **Lucas Labendzs**  
   GRR20245121
   
 
