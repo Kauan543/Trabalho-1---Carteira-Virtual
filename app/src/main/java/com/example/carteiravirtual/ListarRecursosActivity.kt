@@ -19,6 +19,7 @@ class ListarRecursosActivity : AppCompatActivity() {
         val btnVoltarRecursos: MaterialButton = findViewById(R.id.btnVoltarRecursos)
 
         val recursos = dbHelper.getAllRecursos()
+        //CONVERTE Sigla em nome proprio
         val itensFormatados = recursos.map { (moeda, saldo) ->
             val nomeMoeda = when (moeda) {
                 "BRL" -> "Real (BRL)"
@@ -28,6 +29,7 @@ class ListarRecursosActivity : AppCompatActivity() {
                 "ETH" -> "Ethereum (ETH)"
                 else -> moeda
             }
+            //Somente para BTC e ETH para ter 6 numeros apos a virgula
             val valorFormatado = if (moeda == "BTC" || moeda == "ETH") {
                 String.format("%.6f", saldo)
             } else {
@@ -35,7 +37,7 @@ class ListarRecursosActivity : AppCompatActivity() {
             }
             "$nomeMoeda  —  $valorFormatado"
         }
-
+        // para criar a lista
         val adapter = ArrayAdapter(this, android.R.layout.simple_list_item_1, itensFormatados)
         lvRecursos.adapter = adapter
 

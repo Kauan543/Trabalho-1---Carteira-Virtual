@@ -22,19 +22,20 @@ class MainActivity : AppCompatActivity() {
         val btnListar: MaterialButton = findViewById(R.id.btnListar)
         val btnConverter: MaterialButton = findViewById(R.id.btnConverter)
 
+        //LEVA PARA A TELA DEPOSITO
         btnDepositar.setOnClickListener {
             startActivity(Intent(this, DepositoActivity::class.java))
         }
-
+        //LEVA PARA A TELA DE LISTAR RECURSOS
         btnListar.setOnClickListener {
             startActivity(Intent(this, ListarRecursosActivity::class.java))
         }
-
+        //LEVA PARA A TELA CONVERTER
         btnConverter.setOnClickListener {
             startActivity(Intent(this, ConverterActivity::class.java))
         }
     }
-
+    //FUNÇÂO PARA ATUALIZAR O SALDO
     override fun onResume() {
         super.onResume()
         val saldo = dbHelper.getSaldo("BRL")

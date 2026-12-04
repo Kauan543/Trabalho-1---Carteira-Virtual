@@ -20,6 +20,7 @@ class DepositoActivity : AppCompatActivity() {
         val btnConfirmarDeposito: MaterialButton = findViewById(R.id.btnConfirmarDeposito)
         val btnVoltarDeposito: MaterialButton = findViewById(R.id.btnVoltarDeposito)
 
+        //REGRA PARA VALORES INSERIDOS NO DEPOSITO
         btnConfirmarDeposito.setOnClickListener {
             val valor = etValorDeposito.text.toString().toDoubleOrNull()
 

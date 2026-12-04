@@ -44,6 +44,7 @@ class ConverterActivity : AppCompatActivity() {
         spDestino.adapter = adapter
         spDestino.setSelection(1)
 
+        //CHAMA API
         val retrofit = Retrofit.Builder()
             .baseUrl("https://economia.awesomeapi.com.br/")
             .addConverterFactory(GsonConverterFactory.create())
@@ -56,6 +57,7 @@ class ConverterActivity : AppCompatActivity() {
             val destino = spDestino.selectedItem.toString()
             val valor = etValor.text.toString().toDoubleOrNull()
 
+            //CONFIRMAÇOES DO VALOR
             if (valor == null || valor <= 0.0) {
                 Toast.makeText(this, "Informe um valor válido", Toast.LENGTH_SHORT).show()
                 return@setOnClickListener
@@ -81,21 +83,25 @@ class ConverterActivity : AppCompatActivity() {
     }
 
     private fun converterMoeda(origem: String, destino: String, valor: Double, saldoOrigem: Double) {
+
+        // para mostrar rodinha de carregamento
         progressBar.visibility = View.VISIBLE
 
         lifecycleScope.launch {
             try {
+                //para rodar em segundo plano a busca da API
                 val cotacoes = withContext(Dispatchers.IO) {
                     awesomeApi.getCotacoes("USD-BRL,EUR-BRL,BTC-BRL,ETH-BRL")
                 }
-
+                //REAL E O DENOMINADOR COMUM
                 val taxaOrigemEmBrl = if (origem == "BRL") 1.0 else cotacoes["${origem}BRL"]!!.bid.toDouble()
                 val taxaDestinoEmBrl = if (destino == "BRL") 1.0 else cotacoes["${destino}BRL"]!!.bid.toDouble()
 
                 val valorConvertido = (valor * taxaOrigemEmBrl) / taxaDestinoEmBrl
-
+                //Retira o valor da moeda de origem
                 dbHelper.atualizarSaldo(origem, saldoOrigem - valor)
                 val saldoDestinoAtual = dbHelper.getSaldo(destino)
+                //acrescenta o valor na moeda de destino
                 dbHelper.atualizarSaldo(destino, saldoDestinoAtual + valorConvertido)
 
                 progressBar.visibility = View.GONE
